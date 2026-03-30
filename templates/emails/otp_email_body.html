@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verification Code</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f2f4f7;
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+      }
+
+      .container {
+        max-width: 500px;
+        margin: 40px auto;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+      }
+
+      .header {
+        background-color: #1d4f3f;
+        color: #ffffff;
+        text-align: center;
+        padding: 24px;
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .content {
+        padding: 32px 24px;
+        color: #333333;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .content p {
+        margin: 0 0 18px 0;
+      }
+
+      .otp-wrapper {
+        text-align: center;
+        margin: 24px 0;
+      }
+
+      .otp-box {
+        font-size: 28px;
+        font-weight: 600;
+        color: #1d4f3f;
+        background-color: #eef8f2;
+        padding: 14px 28px;
+        text-align: center;
+        border-radius: 8px;
+        letter-spacing: 4px;
+        display: inline-block;
+      }
+
+      .footer {
+        background-color: #f1f1f1;
+        color: #888888;
+        font-size: 13px;
+        text-align: center;
+        padding: 18px;
+      }
+
+      .footer a {
+        color: #1d4f3f;
+        text-decoration: none;
+        margin-left: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">Your Verification Code</div>
+      <div class="content">
+        <p>Hi there,</p>
+        <p>Your <strong>PROTOCOL</strong> verification code is:</p>
+
+        <div class="otp-wrapper">
+          <div class="otp-box">{{ otp }}</div>
+        </div>
+
+        <p>
+          Please <strong>do not share</strong> this code with anyone.<br />
+          For your safety, PROTOCOL team members will <strong>never ask</strong> for your code.
+        </p>
+
+        <p>Thank you,<br />The PROTOCOL Team</p>
+      </div>
+      <div class="footer">
+        &copy; 2025 PROTOCOL. All rights reserved.
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </body>
+</html>

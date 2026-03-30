@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    @page {
+      size: A4;
+      margin: 30px;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    .container {
+      width: 100%;
+      padding: 20px 30px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      width: 120px;
+    }
+
+    .info-block {
+      font-size: 10pt;
+      line-height: 1.6;
+    }
+
+    .info-block strong {
+      color: #2c5945;
+    }
+
+    .section-title {
+      background-color: #2c5945;
+      color: #fff;
+      padding: 8px 12px;
+      margin-top: 25px;
+      font-weight: bold;
+      font-size: 12pt;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th,
+    td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #ccc;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f1f8f5;
+      color: #2c5945;
+      font-weight: bold;
+    }
+
+    .note {
+      margin-top: 15px;
+      font-size: 9pt;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="{{ report.logo_url }}" class="logo" alt="Logo" />
+
+      <div class="info-block">
+        <strong>Patient Details</strong><br />
+        Name: {{ report.lab_report.patient.full_name }}<br />
+        DOB: {{ report.lab_report.patient.date_of_birth }}<br />
+        IC No: {{ report.lab_report.patient.ic_number }}
+      </div>
+
+      <div class="info-block">
+        <strong>Lab Report Info</strong><br />
+        Lab No: {{ report.lab_report.lab_number }}<br />
+        Lab Ref ID: {{ report.lab_report.lab_ref_id }}<br />
+        Date of Test: {{ report.lab_report.date_of_test }}<br />
+        Date of Result: {{ report.lab_report.date_of_result }}
+      </div>
+    </div>
+
+    {% if normal_biomarkers %}
+    <div class="section-title">NORMAL BIOMARKERS</div>
+    {% for group in normal_biomarkers %}
+      <p><strong>Group:</strong> {{ group.group_name }}</p>
+      <table>
+        <tr>
+          <th>Test</th>
+          <th>Result</th>
+          <th>Unit</th>
+          <th>Ref. Range</th>
+        </tr>
+        {% for item in group.group_data.all %}
+        <tr>
+          <td>{{ item.full_name }}</td>
+          <td>{{ item.observation_value }}</td>
+          <td>{{ item.unit }}</td>
+          <td>{{ item.reference_range }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    {% endfor %}
+    {% endif %}
+
+    {% if abnormal_biomarkers %}
+    <div class="section-title">ABNORMAL BIOMARKERS</div>
+    {% for group in abnormal_biomarkers %}
+      <p><strong>Group:</strong> {{ group.group_name }}</p>
+      <table>
+        <tr>
+          <th>Test</th>
+          <th>Result</th>
+          <th>Unit</th>
+          <th>Ref. Range</th>
+        </tr>
+        {% for item in group.group_data.all %}
+        <tr>
+          <td>{{ item.full_name }}</td>
+          <td>{{ item.observation_value }}</td>
+          <td>{{ item.unit }}</td>
+          <td>{{ item.reference_range }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    {% endfor %}
+    {% endif %}
+
+    {% if other_biomarkers %}
+    <div class="section-title">OTHER BIOMARKERS</div>
+    <table>
+      <tr>
+        <th>Test</th>
+        <th>Code</th>
+        <th>Ref. Range</th>
+      </tr>
+      {% for item in other_biomarkers %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.code }}</td>
+        <td>{{ item.reference_range|default:"-" }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+
+    <p class="note">
+      ## Test(s) performed at our Main Lab. All tests are performed at The Paragon unless otherwise stated.
+    </p>
+  </div>
+</body>
+</html>
